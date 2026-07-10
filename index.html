@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advance Birthday Surprise, En Kanthamani! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(228, 44, 105, 0.2);
+            text-align: center;
+            position: relative;
+            min-height: 520px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .page {
+            display: none;
+            width: 100%;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h2 { color: #ff477e; margin-bottom: 15px; font-size: 24px; }
+        p { color: #4a4a4a; line-height: 1.6; font-size: 16px; margin-bottom: 20px; }
+        .quote { font-style: italic; color: #ff5c8a; font-weight: bold; background: #fff0f3; padding: 15px; border-radius: 10px; margin: 15px 0; border-left: 5px solid #ff477e; }
+        .btn {
+            background: #ff477e; color: white; border: none; padding: 12px 25px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; transition: 0.3s; margin-top: 15px; box-shadow: 0 5px 15px rgba(255, 71, 126, 0.4);
+        }
+        .btn:hover { background: #ff7096; transform: scale(1.05); }
+        .gif-container { width: 100%; height: 180px; margin: 15px 0; overflow: hidden; border-radius: 10px; display: flex; justify-content: center; align-items: center; }
+        .gif-container img { width: 100%; height: 100%; object-fit: cover; }
+        .music-control { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; }
+        .countdown { font-size: 22px; font-weight: bold; color: #ff477e; margin: 15px 0; background: #ffe5ec; padding: 10px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- BGM Link updated to bgm.mp3 as you requested -->
+<audio id="bgm" loop preload="auto">
+    <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+<button class="music-control" onclick="toggleMusic()">🎵</button>
+
+<div class="container">
+
+    <!-- PAGE 1: Intro & Music Trigger -->
+    <div class="page active" id="p1">
+        <h2>Hey En Kanthamani... 👀</h2>
+        <p>Iniki enna day theriyuma? Therila la? Parவால விடு... Iniki dhaan un birthday countdown spl surpise start aagudhu!</p>
+        <p class="quote">"Earphones maatikko, volume ethikko... locked screen munnadi konjam advance-ah romance panniko!"</p>
+        <button class="btn" onclick="startSurprise()">Click Here to Start 🎧</button>
+    </div>
+
+    <!-- PAGE 2: The Distance & Hostel Cry -->
+    <div class="page" id="p2">
+        <h2>Hostel Paasa Poraatangal 😭</h2>
+        <p>Nee anga hostel-la enna miss panra... Naan inga room-la unna overload-ah miss panren. Intha distance dhaan nammalla sethu vaikutho illayo, compulsory azha vaasiduthu di!</p>
+        <p class="quote">"Intha phone screen-ah thottu paakura dhoorathula nee illaye nu iruku... But en heart beat-ku ulla dhaan nee iruka."</p>
+        <button class="btn" onclick="nextPage(3)">Aduthu Enna? 👀</button>
+    </div>
+
+    <!-- PAGE 3: English Love Quote + GIF 1 -->
+    <div class="page" id="p3">
+        <h2>For My Only One ✨</h2>
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/l4pTdcifPZLpiku88/giphy.gif" alt="Cute Love GIF">
+        </div>
+        <p class="quote">"They say distance makes the heart grow fonder, but honestly, it just makes me want to steal you from your hostel right now. You are my home, no matter where we are."</p>
+        <button class="btn" onclick="nextPage(4)">Next Page thodu chellam</button>
+    </div>
+
+    <!-- PAGE 4: The Twist & Turn -->
+    <div class="page" id="p4">
+        <h2>Oru Mukkiyamaana Vishayam! 🛑</h2>
+        <p>Enaku unna romba pudikum dhaan... aanaa intha long distance ennala mudila di. Ennala unna sariya paaka kooda mudila. So naan oru mudivu eduthuten...</p>
+        <p class="quote">"Inime nam munaadi pesuna mathiri iruka mudiyathu... namma relationship-ah stop pannikalam."</p>
+        <button class="btn" onclick="nextPage(5)">Enna solra??!!! 😡</button>
+    </div>
+
+    <!-- PAGE 5: The Master Twist -->
+    <div class="page" id="p5">
+        <h2>Aiyyo Aiyyo Kobapadatha! 😂🏃‍♂️</h2>
+        <p>Relationship-ah stop pannittu... Namma life long onna vazha start பண்ணலாம்னு சொல்ல வந்தேன்டி என் செல்ல குட்டி! Bayanthutiyaaa?</p>
+        <p class="quote">"Kalyanam panni unna en veetuku thookitu vanthurven, apram un hostel warden-ah dhaan naama miss pannuvom!"</p>
+        <button class="btn" onclick="nextPage(6)">Uff.. Polachu ponal, Next poo!</button>
+    </div>
+
+    <!-- PAGE 6: Tanglish Love Dialogue -->
+    <div class="page" id="p6">
+        <h2>Unna Enaku Avlo Pudikum di 😍</h2>
+        <p>Yei, intha ulagathula evlo azhagu irunthalum, un sirippu munnadi athellam dummy dhaan. Anga hostel wardens mathiyila nee safe ah irukalam, but en madiyila dhaan unaku absolute peace kedaikum.</p>
+        <p class="quote">"Nee en pakkathula irukumpo thonra antha sandhosham... intha prapanchathula vera engeyum kedaikathu di pondatti!"</p>
+        <button class="btn" onclick="nextPage(7)">Countdown Paakalam vaa!</button>
+    </div>
+
+    <!-- PAGE 7: The Grand Advance Wish + GIF 2 -->
+    <div class="page" id="p7">
+        <h2>Advance Happy Birthday Di!! 🥳🎂</h2>
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/g5R96xsA9x5w4/giphy.gif" alt="Birthday GIF">
+        </div>
+        <p>Innum exact-ah 3 days dhaan iruku un bday-ku! July 13 varறதுக்குள்ள நானே உனக்கு ஃபர்ஸ்ட் விஷ் பண்ணனும்னு தான் இந்த அட்வான்ஸ் அட்டகாசம்!</p>
+        <div class="countdown" id="timer">Loading Countdown...</div>
+        <button class="btn" onclick="nextPage(8)">Last & Final Page ❤️</button>
+    </div>
+
+    <!-- PAGE 8: The Ultimate Climax Promise -->
+    <div class="page" id="p8">
+        <h2>I Promise You My Love 💍</h2>
+        <p>Hostel room-la tiffin box saaptutu enna thitinu irupiyae... antha moments-ah kuda naan miss panren. Intha birthday-ku naan un kooda illa nu varuthapadatha, en nenaipu full-ah un kooda dhaan irukum.</p>
+        <p class="quote">"Happy Advance Birthday En Thangakatti! July 13 unaku vera level spl-ah maathuren. I love you so much deey!"</p>
+        <p style="font-size: 12px; color: #aaa; margin-top: 15px;">Created with ❤️ by un Purushan</p>
+    </div>
+
+</div>
+
+<script>
+    const bgm = document.getElementById('bgm');
+
+    function startSurprise() {
+        bgm.play().catch(error => console.log("Audio play caught. Ensure bgm.mp3 is in the same folder."));
+        nextPage(2);
+    }
+
+    function toggleMusic() {
+        if (bgm.paused) {
+            bgm.play();
+        } else {
+            bgm.pause();
+        }
+    }
+
+    function nextPage(pageNumber) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+        document.getElementById('p' + pageNumber).classList.add('active');
+    }
+
+    const targetDate = new Date("July 13, 2026 00:00:00").getTime();
+
+    const countdownInterval = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        const timerElement = document.getElementById("timer");
+        if(timerElement) {
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                timerElement.innerHTML = "IT'S YOUR BIRTHDAY DI!!! 🎉💖";
+            } else {
+                timerElement.innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s left!";
+            }
+        }
+    }, 1000);
+</script>
+</body>
+</html>
